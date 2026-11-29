@@ -10,7 +10,7 @@
 - GitHub Light（经典）
 - GitHub Dark（经典）
 
-在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。需要支持 `themes` 能力和 Lua `theme(id, host)` 回调的宿主版本。
+在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.6 需要支持 `warning_text` 和 `danger_text` 的 PadNorm（[#65](https://github.com/ICEcrysta1/PadNorm/pull/65) 或更新的构建）。
 
 配色来源为 primer/github-vscode-theme 的 `cd78e5e4e7bcf132a6f428ae0f32264bb1b729cf` 提交及其固定依赖 `@primer/primitives` 7.10.0；经典主题使用同提交 `src/classic/colors.json`（基于 `@primer/primitives` 2.0.1）。Default 与 Light Default 同步使用上游 `src/colors.js` 对前景、次要文字和强调色的覆盖，Colorblind 沿用蓝色成功状态和橙色危险状态。
 
@@ -44,9 +44,11 @@
 | `success_foreground` | `btn.primary.text` |
 | `success_text` | `scale.green.1`，浅色取 `scale.green.8` |
 | `warning` | `attention.fg` |
+| `warning_text` | 深色取 `scale.yellow[1]`，浅色取 `scale.yellow[7]` |
 | `danger` | `danger.fg` |
+| `danger_text` | 深色取 `scale.red[2]`，Dark High Contrast 和 Dark Dimmed 取 `scale.red[1]`；浅色取 `scale.red[7]`；Colorblind 用同索引的橙色阶 |
 
-上游颜色映射到宿主现有的 30 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。
+上游颜色映射到宿主的 32 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
 
 ## 经典主题字段映射
 
@@ -78,7 +80,9 @@
 | `success_foreground` | `button.foreground` |
 | `success_text` | 调色板 `green[6]`，深色为 `green[4]` |
 | `warning` | `notificationsWarningIcon.foreground` |
+| `warning_text` | 经典调色板浅色取 `orange[9]`，深色取反转后的 `orange[8]` |
 | `danger` | `errorForeground` |
+| `danger_text` | 经典调色板 `red[8]`（深色先反转色阶） |
 
 经典主题使用 10 级色阶，深色变体反转色阶数组并互换 `white` 与 `black`。上游经典深色主题中引用 `white` 的边框因此取原始 `black`（`#1b1f23`）；本插件的标题与主手柄底图取原始 `gray[0]`（`#fafbfc`，反转后的 `gray[9]`），正文和按钮提示图标使用上游 `editor.foreground`。
 

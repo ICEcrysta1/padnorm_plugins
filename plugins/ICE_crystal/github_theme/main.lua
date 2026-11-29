@@ -36,7 +36,9 @@ local palettes = {
         success_foreground = 0xdcffe4,
         success_text = 0x28a745,
         warning = 0xffab70,
+        warning_text = 0xffebda,
         danger = 0xf97583,
+        danger_text = 0xffdce0,
     },
     github_dark_default = {
         background = 0x0d1117,
@@ -68,7 +70,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x7ee787,
         warning = 0xd29922,
+        warning_text = 0xf2cc60,
         danger = 0xf85149,
+        danger_text = 0xffa198,
     },
     github_dark_high_contrast = {
         background = 0x0a0c10,
@@ -100,7 +104,9 @@ local palettes = {
         success_foreground = 0x0a0c10,
         success_text = 0x72f088,
         warning = 0xf0b72f,
+        warning_text = 0xfbd669,
         danger = 0xff6a69,
+        danger_text = 0xffc9c7,
     },
     github_dark_colorblind = {
         background = 0x0d1117,
@@ -132,7 +138,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0xa5d6ff,
         warning = 0xd29922,
+        warning_text = 0xf2cc60,
         danger = 0xd47616,
+        danger_text = 0xfdac54,
     },
     github_dark_dimmed = {
         background = 0x22272e,
@@ -164,7 +172,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x8ddb8c,
         warning = 0xc69026,
+        warning_text = 0xeac55f,
         danger = 0xe5534b,
+        danger_text = 0xffb8b0,
     },
     github_light = {
         background = 0xffffff,
@@ -196,7 +206,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x22863a,
         warning = 0xe36209,
+        warning_text = 0xa04100,
         danger = 0xcb2431,
+        danger_text = 0x9e1c23,
     },
     github_light_default = {
         background = 0xffffff,
@@ -228,7 +240,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x003d16,
         warning = 0x9a6700,
+        warning_text = 0x633c01,
         danger = 0xcf222e,
+        danger_text = 0x82071e,
     },
     github_light_high_contrast = {
         background = 0xffffff,
@@ -260,7 +274,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x003110,
         warning = 0x744500,
+        warning_text = 0x4e2c00,
         danger = 0xa0111f,
+        danger_text = 0x6e011a,
     },
     github_light_colorblind = {
         background = 0xffffff,
@@ -292,7 +308,9 @@ local palettes = {
         success_foreground = 0xffffff,
         success_text = 0x0a3069,
         warning = 0x9a6700,
+        warning_text = 0x633c01,
         danger = 0xb35900,
+        danger_text = 0x6f3800,
     },
 }
 
