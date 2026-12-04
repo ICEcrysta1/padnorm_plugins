@@ -5,6 +5,19 @@
 -- 经典主题取自同提交的 src/classic/colors.json（@primer/primitives 2.0.1）。
 -- 流光取上游函数名紫色：现代浅色 purple[5]、深色 purple[2]；经典主题沿用 entity 配色。
 -- 连接线优先沿用控件描边；对比不足时改用上游中性灰阶，高对比主题保持同色。
+
+-- 九套配色共用 GitHub Primer 组件的圆角，详见 README。
+---@type PadNorm.ThemeRadii
+local radii = {
+    control = 6,
+    card = 12,
+    panel = 12,
+    segment_option = 4,
+    select_option = 6,
+    toggle = 6,
+    track = 3,
+}
+
 ---@type table<string, PadNorm.ThemeAppearance>
 local palettes = {
     github_dark = {
@@ -314,6 +327,10 @@ local palettes = {
         danger_text = 0x6f3800,
     },
 }
+
+for _, palette in pairs(palettes) do
+    palette.radii = radii
+end
 
 ---@type PadNorm.ThemePlugin
 local plugin = {
