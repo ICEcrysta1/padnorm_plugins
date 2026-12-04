@@ -47,3 +47,18 @@
     zh-hans: 按宿主映射曲线求值，低于游戏死区时脉冲输出；也可改用静态反死区映射。
     zh-hant: 依宿主對應曲線求值，低於遊戲死區時脈衝輸出；也可改用靜態反死區對應。
   download_url: https://raw.githubusercontent.com/ICEcrysta1/padnorm_plugins/refs/heads/main/plugins/ICE_crystal/pdm_anti_deadzone/manifest.yaml
+- id: touchpad_acceleration_stick
+  guid: 1501234f-cdbf-44b0-9626-218e494d163e
+  version: 0.1.1
+  author: ICE_crystal
+  default_language: en
+  license: MIT
+  name:
+    en: Touchpad Acceleration Stick
+    zh-hans: 触摸板加速度摇杆
+    zh-hant: 觸控板加速度搖桿
+  description:
+    en: Steers a stick in the swipe direction and sets its deflection from touch acceleration.
+    zh-hans: 沿手指的滑动方向推动摇杆，用触点加速度的大小决定摇杆幅度。
+    zh-hant: 沿手指的滑動方向推動搖桿，用觸點加速度的大小決定搖桿幅度。
+  download_url: https://raw.githubusercontent.com/ICEcrysta1/padnorm_plugins/refs/heads/main/plugins/ICE_crystal/touchpad_acceleration_stick/manifest.yaml

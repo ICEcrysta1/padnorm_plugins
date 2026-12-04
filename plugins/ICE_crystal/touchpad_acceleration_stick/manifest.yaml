@@ -1,0 +1,32 @@
+id: touchpad_acceleration_stick
+guid: 1501234f-cdbf-44b0-9626-218e494d163e
+version: "0.1.1"
+author: ICE_crystal
+license: MIT
+default_language: en
+name:
+  en: Touchpad Acceleration Stick
+  zh-hans: 触摸板加速度摇杆
+  zh-hant: 觸控板加速度搖桿
+description:
+  en: Steers a stick in the swipe direction and sets its deflection from touch acceleration.
+  zh-hans: 沿手指的滑动方向推动摇杆，用触点加速度的大小决定摇杆幅度。
+  zh-hant: 沿手指的滑動方向推動搖桿，用觸點加速度的大小決定搖桿幅度。
+files:
+  - main.lua
+  - config.yaml
+  - README.md
+  - LICENSE
+config: config.yaml
+buttons:
+  - id: touch
+    name:
+      en: Touchpad Input
+      zh-hans: 触摸板输入
+      zh-hant: 觸控板輸入
+sticks:
+  - id: stick
+    name:
+      en: Acceleration Stick
+      zh-hans: 加速度摇杆
+      zh-hant: 加速度搖桿

@@ -1,0 +1,16 @@
+fields:
+  - id: full_scale_acceleration
+    type: slider
+    min: 10
+    max: 500
+    step: 5
+    unit: "s⁻²"
+    value: 25
+    name:
+      en: Acceleration for Full Deflection
+      zh-hans: 满幅加速度
+      zh-hant: 滿幅加速度
+    description:
+      en: Touch acceleration needed for full stick deflection before the stick response curve. Lower values make the stick more sensitive.
+      zh-hans: 应用摇杆曲线前，推到满幅所需的触点加速度。数值越小，摇杆越灵敏。
+      zh-hant: 套用搖桿曲線前，推到滿幅所需的觸點加速度。數值越小，搖桿越靈敏。
