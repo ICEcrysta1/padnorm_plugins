@@ -5,6 +5,7 @@
 -- 经典主题取自同提交的 src/classic/colors.json（@primer/primitives 2.0.1）。
 -- 流光取上游函数名紫色：现代浅色 purple[5]、深色 purple[2]；经典主题沿用 entity 配色。
 -- 连接线优先沿用控件描边；对比不足时改用上游中性灰阶，高对比主题保持同色。
+---@type table<string, PadNorm.ThemeAppearance>
 local palettes = {
     github_dark = {
         background = 0x24292e,
@@ -314,8 +315,11 @@ local palettes = {
     },
 }
 
-return {
+---@type PadNorm.ThemePlugin
+local plugin = {
     theme = function(id, host)
         return palettes[id]
     end,
 }
+
+return plugin

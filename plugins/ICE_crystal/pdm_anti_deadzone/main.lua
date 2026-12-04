@@ -75,13 +75,13 @@ local function process_stick(state, curve, timer, now_ms)
         return { position = { 0, 0 } }
     end
 
-    -- 反解出刚好越过游戏死区的输入幅度；曲线最大输出仍不够时无法补偿
-    local amplitude = inverse(curve, game_deadzone) or 1
-    local pulse_output = math.min(math.max(curve(amplitude), 0), 1)
-    if pulse_output < game_deadzone then
+    -- 反解脉冲幅度；宿主曲线达不到游戏死区时保留原输入
+    local amplitude = inverse(curve, game_deadzone)
+    if amplitude == nil then
         timer.start_ms = nil
-        return { position = { -x, -y } }
+        return { position = { 0, 0 } }
     end
+    local pulse_output = math.min(math.max(curve(amplitude), 0), 1)
 
     -- 一帧之内无法再切分；脉宽至少覆盖一帧，否则低强度会被帧量化放大
     local pulse_ms = math.max(binding.pulse_width_ms, last_dt_ms)
@@ -109,7 +109,8 @@ local function process_stick(state, curve, timer, now_ms)
     return { position = { -x, -y } }
 end
 
-return {
+---@type PadNorm.InputPlugin
+local plugin = {
     init = function(manifest, host)
         -- host.curves 在 Init 建立稳定函数，Process 前更新其当前曲线数据
         stick_curves = host.curves
@@ -150,3 +151,5 @@ return {
         reset_timing()
     end,
 }
+
+return plugin

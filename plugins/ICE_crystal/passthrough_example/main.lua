@@ -17,7 +17,8 @@ local function process_trigger(state, strength)
     return { delta = state.value * (strength / 100 - 1) }
 end
 
-return {
+---@type PadNorm.InputPlugin
+local plugin = {
     init = function(manifest, host)
         -- 全局配置在初始化时按字段 ID 传入。
         config = host.config
@@ -70,3 +71,5 @@ return {
         -- 示例没有需要释放的资源。
     end,
 }
+
+return plugin
