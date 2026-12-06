@@ -161,6 +161,7 @@
 ---@field controller_flow? integer
 ---@field accent_background? integer
 ---@field accent_emphasis? integer
+---@field active_thumb? integer
 ---@field navigation_background? integer
 ---@field blue? integer
 ---@field blue_text? integer

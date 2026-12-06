@@ -5,6 +5,7 @@
 -- 经典主题取自同提交的 src/classic/colors.json（@primer/primitives 2.0.1）。
 -- 流光取上游函数名紫色：现代浅色 purple[5]、深色 purple[2]；经典主题沿用 entity 配色。
 -- 连接线优先沿用控件描边；对比不足时改用上游中性灰阶，高对比主题保持同色。
+-- 开启的滑块取 Primer ToggleSwitch 配色，经典主题用其调色板的白色或深色底色。
 
 -- 九套配色共用 GitHub Primer 组件的圆角，详见 README。
 ---@type PadNorm.ThemeRadii
@@ -40,6 +41,7 @@ local palettes = {
         controller_flow = 0xb392f0,
         accent_background = 0x282e34,
         accent_emphasis = 0x0366d6,
+        active_thumb = 0x1b1f23,
         navigation_background = 0x39414a,
         blue = 0x79b8ff,
         blue_text = 0x79b8ff,
@@ -74,6 +76,7 @@ local palettes = {
         controller_flow = 0xd2a8ff,
         accent_background = 0x13233a,
         accent_emphasis = 0x1f6feb,
+        active_thumb = 0x0d1117,
         navigation_background = 0x09182e,
         blue = 0x2f81f7,
         blue_text = 0x79c0ff,
@@ -108,6 +111,7 @@ local palettes = {
         controller_flow = 0xdbb7ff,
         accent_background = 0x122234,
         accent_emphasis = 0x409eff,
+        active_thumb = 0x0a0c10,
         navigation_background = 0x0a1b2e,
         blue = 0x71b7ff,
         blue_text = 0x91cbff,
@@ -142,6 +146,7 @@ local palettes = {
         controller_flow = 0xd2a8ff,
         accent_background = 0x13233a,
         accent_emphasis = 0x1f6feb,
+        active_thumb = 0x0d1117,
         navigation_background = 0x09182e,
         blue = 0x58a6ff,
         blue_text = 0x79c0ff,
@@ -176,6 +181,7 @@ local palettes = {
         controller_flow = 0xdcbdfb,
         accent_background = 0x273549,
         accent_emphasis = 0x316dca,
+        active_thumb = 0x22272e,
         navigation_background = 0x223044,
         blue = 0x539bf5,
         blue_text = 0x6cb6ff,
@@ -210,6 +216,7 @@ local palettes = {
         controller_flow = 0x6f42c1,
         accent_background = 0xebf0f4,
         accent_emphasis = 0x2188ff,
+        active_thumb = 0xffffff,
         navigation_background = 0xe2e5e9,
         blue = 0x0366d6,
         blue_text = 0x005cc5,
@@ -244,6 +251,7 @@ local palettes = {
         controller_flow = 0x8250df,
         accent_background = 0xddf4ff,
         accent_emphasis = 0x0969da,
+        active_thumb = 0xffffff,
         navigation_background = 0xddf4ff,
         blue = 0x0969da,
         blue_text = 0x033d8b,
@@ -278,6 +286,7 @@ local palettes = {
         controller_flow = 0x622cbc,
         accent_background = 0xdff7ff,
         accent_emphasis = 0x0349b4,
+        active_thumb = 0xffffff,
         navigation_background = 0xdff7ff,
         blue = 0x0349b4,
         blue_text = 0x022f7a,
@@ -312,6 +321,7 @@ local palettes = {
         controller_flow = 0x8250df,
         accent_background = 0xddf4ff,
         accent_emphasis = 0x0969da,
+        active_thumb = 0xffffff,
         navigation_background = 0xddf4ff,
         blue = 0x0969da,
         blue_text = 0x033d8b,

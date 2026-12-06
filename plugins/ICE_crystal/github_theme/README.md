@@ -10,7 +10,7 @@
 - GitHub Light（经典）
 - GitHub Dark（经典）
 
-在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.7 需要包含[主题圆角接口](https://github.com/ICEcrysta1/PadNorm/pull/82)的 PadNorm 构建。v0.1.6 的最低要求是包含[警告与错误文字配色接口](https://github.com/ICEcrysta1/PadNorm/pull/65)的 PadNorm 构建。
+在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.8 需要包含开关滑块配色接口 `active_thumb` 的 PadNorm 构建。v0.1.7 需要包含[主题圆角接口](https://github.com/ICEcrysta1/PadNorm/pull/82)的 PadNorm 构建。v0.1.6 的最低要求是包含[警告与错误文字配色接口](https://github.com/ICEcrysta1/PadNorm/pull/65)的 PadNorm 构建。
 
 配色来源为 primer/github-vscode-theme 的 `cd78e5e4e7bcf132a6f428ae0f32264bb1b729cf` 提交及其固定依赖 `@primer/primitives` 7.10.0；经典主题使用同提交 `src/classic/colors.json`（基于 `@primer/primitives` 2.0.1）。Default 与 Light Default 同步使用上游 `src/colors.js` 对前景、次要文字和强调色的覆盖，Colorblind 沿用蓝色成功状态和橙色危险状态。
 
@@ -50,6 +50,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `text_bright` | `scale.gray.0`，浅色取 `scale.gray.9` |
 | `accent_background` | `accent.subtle`，叠加于 `canvas.default` |
 | `accent_emphasis` | `accent.emphasis` |
+| `active_thumb` | [Primer ToggleSwitch](https://primer.style/product/getting-started/react/theme-reference/) 的 `switchKnob.checked.bg`，深色对应 `canvas.default`，浅色为白色 |
 | `navigation_background` | `accent.subtle`，叠加于 `canvas.inset` |
 | `blue` | `accent.fg` |
 | `blue_text` | `scale.blue.2`，浅色取 `scale.blue.7` |
@@ -64,7 +65,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `danger` | `danger.fg` |
 | `danger_text` | 深色取 `scale.red[2]`，Dark High Contrast 和 Dark Dimmed 取 `scale.red[1]`；浅色取 `scale.red[7]`；Colorblind 用同索引的橙色阶 |
 
-上游颜色映射到宿主的 32 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
+主题为宿主提供 33 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
 
 ## 经典主题字段映射
 
@@ -86,6 +87,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `text_bright` | 原始调色板 `black`；深色取原始 `gray[0]`（反转后的 `gray[9]`） |
 | `accent_background` | `list.hoverBackground` |
 | `accent_emphasis` | `activityBarBadge.background` |
+| `active_thumb` | 原始调色板的 `white`，经典深色取接近编辑器底色的原始 `black`（`#1b1f23`） |
 | `navigation_background` | `list.activeSelectionBackground` |
 | `blue` | `textLink.foreground` |
 | `blue_text` | `terminal.ansiBrightBlue` |
