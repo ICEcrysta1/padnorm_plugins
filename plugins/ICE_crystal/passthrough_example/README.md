@@ -41,7 +41,7 @@ axes:
 - 按钮分别保留 `pressed` 与 `value`，宿主按 OR 和最大行程合并。
 - 摇杆默认返回零增量。扳机按强度计算行程增量，100% 时为零。宿主将增量叠加到曲线前的轴输入，再应用当前映射的死区和曲线。
 
-插件管理页的两个开关和启用按钮属于全局配置，Lua 在 `init` 中通过 `host.config` 读取。开启「按住按钮启用」后，普通按钮（如 `{button: south}`）从 `input.raw.buttons` 读取；实体扳机（如 `{axis: left_trigger}`）从 `input.raw.axes` 读取。v0.1.2 需要支持该轴接口的 PadNorm。
+插件管理页的两个开关和启用按钮属于全局配置，Lua 在 `init` 中通过 `host.config` 读取。开启「按住按钮启用」后，普通按钮（如 `{button: south}`）和触摸板动作（如 `{button: touchpad_second_left_touch}`）都从 `input.raw.buttons` 读取，扳机（如 `{axis: left_trigger}`）从 `input.raw.axes` 读取。选择触摸板动作无需额外绑定，也不会占用触点。
 
 扳机输出强度在 `config.yaml` 中标为 `scope: binding`，默认 100%。把扳机的附加插件选为「直通示例 / 直通扳机」，在右栏「插件配置」里调整，再点「保存并应用」。Lua 在 `process` 中通过 `input.controls.triggers.trigger.config.trigger_strength` 读取当前绑定的值。扳机释放后，该绑定配置可能缺失。
 
