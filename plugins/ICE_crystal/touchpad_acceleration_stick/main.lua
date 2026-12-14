@@ -18,11 +18,12 @@ local function clear_motion()
 end
 
 ---@param contact PadNorm.TouchpadContact
+---@param index integer
 ---@param region number
 ---@param now_ms integer
-local function start_sample(contact, region, now_ms)
+local function start_sample(contact, index, region, now_ms)
     sample = {
-        id = contact.id, region = region,
+        id = contact.id, index = index, region = region,
         x = contact.x, y = contact.y, time_ms = now_ms, dt = 0,
         vx = 0, vy = 0, ax = 0, ay = 0,
     }
@@ -41,26 +42,28 @@ local plugin = {
 
     process = function(input, now_ms)
         local stick = input.controls.sticks.stick
-        local region = stick and stick.config and stick.config.region --[[@as number?]]
-        local pad = input.raw.touchpad
+        local config = stick and stick.config
+        local index = config and config.touchpad --[[@as integer?]]
+        local region = config and config.region --[[@as number?]]
+        local pad = index and input.raw.touchpads[index]
         local contact
         if pad and region then
-            if region < 0 then
-                contact = pad.left
-            elseif region > 0 then
-                contact = pad.right
-            else
-                contact = pad.whole
+            for slot = 1, pad.fingers do
+                local point = pad.contacts[slot]
+                if point and (region == 0 or (point.x < 0.5) == (region < 0)) then
+                    contact = point
+                    break
+                end
             end
         end
-        if not contact or not region then
+        if not contact or not region or not index then
             clear_motion()
             return empty_output
         end
 
-        if not sample or sample.id ~= contact.id or sample.region ~= region
+        if not sample or sample.id ~= contact.id or sample.index ~= index or sample.region ~= region
             or now_ms - sample.time_ms > sample_max_ms then
-            return start_sample(contact, region, now_ms)
+            return start_sample(contact, index, region, now_ms)
         end
         local elapsed_ms = now_ms - sample.time_ms
         if elapsed_ms < sample_min_ms then
@@ -72,7 +75,7 @@ local plugin = {
         local distance = math.sqrt(dx * dx + dy * dy)
         -- 同一触点报告异常跳变时也重新取样。
         if distance > 0.10 + 12 * dt then
-            return start_sample(contact, region, now_ms)
+            return start_sample(contact, index, region, now_ms)
         end
 
         -- 先平滑速度，减少坐标抖动经差分放大，同时让摇杆方向跟随平滑后的速度。
