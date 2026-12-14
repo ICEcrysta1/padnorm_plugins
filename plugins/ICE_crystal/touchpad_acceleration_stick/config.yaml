@@ -1,4 +1,15 @@
 fields:
+  - id: region
+    type: slider
+    scope: binding
+    min: -1
+    max: 1
+    step: 1
+    value: 0
+    name:
+      en: "Touch area (-1 left, 0 whole, 1 right)"
+      zh-hans: "触摸区域（-1 左、0 整板、1 右）"
+      zh-hant: "觸控區域（-1 左、0 整板、1 右）"
   - id: full_scale_acceleration
     type: slider
     min: 10

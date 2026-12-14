@@ -18,9 +18,11 @@ local function clear_motion()
 end
 
 ---@param contact PadNorm.TouchpadContact
+---@param region number
 ---@param now_ms integer
-local function start_sample(contact, now_ms)
+local function start_sample(contact, region, now_ms)
     sample = {
+        id = contact.id, region = region,
         x = contact.x, y = contact.y, time_ms = now_ms, dt = 0,
         vx = 0, vy = 0, ax = 0, ay = 0,
     }
@@ -38,14 +40,27 @@ local plugin = {
     reset = clear_motion,
 
     process = function(input, now_ms)
-        local contact = input.touchpad
-        if not contact or not input.controls.sticks.stick then
+        local stick = input.controls.sticks.stick
+        local region = stick and stick.config and stick.config.region --[[@as number?]]
+        local pad = input.raw.touchpad
+        local contact
+        if pad and region then
+            if region < 0 then
+                contact = pad.left
+            elseif region > 0 then
+                contact = pad.right
+            else
+                contact = pad.whole
+            end
+        end
+        if not contact or not region then
             clear_motion()
             return empty_output
         end
 
-        if not sample or now_ms - sample.time_ms > sample_max_ms then
-            return start_sample(contact, now_ms)
+        if not sample or sample.id ~= contact.id or sample.region ~= region
+            or now_ms - sample.time_ms > sample_max_ms then
+            return start_sample(contact, region, now_ms)
         end
         local elapsed_ms = now_ms - sample.time_ms
         if elapsed_ms < sample_min_ms then
@@ -55,9 +70,9 @@ local plugin = {
         local dt = elapsed_ms / 1000
         local dx, dy = contact.x - sample.x, sample.y - contact.y
         local distance = math.sqrt(dx * dx + dy * dy)
-        -- 坐标没有手指标识。遇到明显的跳点，重新取样以免误当成甩动。
+        -- 同一触点报告异常跳变时也重新取样。
         if distance > 0.10 + 12 * dt then
-            return start_sample(contact, now_ms)
+            return start_sample(contact, region, now_ms)
         end
 
         -- 先平滑速度，减少坐标抖动经差分放大，同时让摇杆方向跟随平滑后的速度。

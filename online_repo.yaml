@@ -49,7 +49,7 @@
   download_url: https://raw.githubusercontent.com/ICEcrysta1/padnorm_plugins/refs/heads/main/plugins/ICE_crystal/pdm_anti_deadzone/manifest.yaml
 - id: touchpad_acceleration_stick
   guid: 1501234f-cdbf-44b0-9626-218e494d163e
-  version: 0.1.1
+  version: 0.2.0
   author: ICE_crystal
   default_language: en
   license: MIT

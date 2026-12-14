@@ -67,15 +67,20 @@
 ---@field right_shoulder? PadNorm.ButtonState
 ---@field left_stick? PadNorm.ButtonState
 ---@field right_stick? PadNorm.ButtonState
----@field select? PadNorm.ButtonState
+---@field back? PadNorm.ButtonState
 ---@field start? PadNorm.ButtonState
----@field home? PadNorm.ButtonState
----@field microphone? PadNorm.ButtonState
----@field touchpad_click? PadNorm.ButtonState
----@field left_function? PadNorm.ButtonState
----@field right_function? PadNorm.ButtonState
----@field left_paddle? PadNorm.ButtonState
----@field right_paddle? PadNorm.ButtonState
+---@field guide? PadNorm.ButtonState
+---@field misc1? PadNorm.ButtonState
+---@field misc2? PadNorm.ButtonState
+---@field misc3? PadNorm.ButtonState
+---@field misc4? PadNorm.ButtonState
+---@field misc5? PadNorm.ButtonState
+---@field misc6? PadNorm.ButtonState
+---@field touchpad? PadNorm.ButtonState
+---@field left_paddle1? PadNorm.ButtonState
+---@field right_paddle1? PadNorm.ButtonState
+---@field left_paddle2? PadNorm.ButtonState
+---@field right_paddle2? PadNorm.ButtonState
 
 ---@class PadNorm.RawStick: PadNorm.StickInput
 ---@field kind "stick"
@@ -92,6 +97,9 @@
 ---@class PadNorm.RawInput
 ---@field buttons PadNorm.RawButtons
 ---@field axes PadNorm.RawAxes
+---@field touchpad? PadNorm.TouchpadState 无当前触点时为 nil。
+---@field gyro? number[] 三轴角速度，单位 rad/s。
+---@field accel? number[] 三轴加速度，单位 m/s²。
 
 ---@class PadNorm.ActiveBinding
 ---@field config? PadNorm.Config 当前绑定的局部配置。
@@ -106,14 +114,19 @@
 ---@field sticks table<string, PadNorm.LogicalStick?>
 ---@field triggers table<string, PadNorm.LogicalButton?>
 
+---@class PadNorm.TouchpadState
+---@field whole PadNorm.TouchpadContact 整板首个触点。
+---@field left? PadNorm.TouchpadContact 左半区首个触点。
+---@field right? PadNorm.TouchpadContact 右半区首个触点。
+
 ---@class PadNorm.TouchpadContact
+---@field id integer 在一次接触期间不变。
 ---@field x number 整板归一化坐标，向右为正，范围 0..1。
 ---@field y number 整板归一化坐标，向下为正，范围 0..1。
 
 ---@class PadNorm.InputFrame
 ---@field raw PadNorm.RawInput 曲线处理前的实体输入。
 ---@field controls PadNorm.Controls 当前映射层绑定给插件的逻辑控件。
----@field touchpad? PadNorm.TouchpadContact
 
 ---@class PadNorm.StickContribution
 ---@field position? number[] 两项，默认 {0, 0}。
@@ -161,7 +174,7 @@
 ---@field controller_flow? integer
 ---@field accent_background? integer
 ---@field accent_emphasis? integer
----@field active_thumb? integer
+---@field active_thumb? integer 开关开启且可操作时的滑块颜色。
 ---@field navigation_background? integer
 ---@field blue? integer
 ---@field blue_text? integer

@@ -1,6 +1,6 @@
 id: touchpad_acceleration_stick
 guid: 1501234f-cdbf-44b0-9626-218e494d163e
-version: "0.1.1"
+version: "0.2.0"
 author: ICE_crystal
 license: MIT
 default_language: en
@@ -18,12 +18,6 @@ files:
   - README.md
   - LICENSE
 config: config.yaml
-buttons:
-  - id: touch
-    name:
-      en: Touchpad Input
-      zh-hans: 触摸板输入
-      zh-hant: 觸控板輸入
 sticks:
   - id: stick
     name:
