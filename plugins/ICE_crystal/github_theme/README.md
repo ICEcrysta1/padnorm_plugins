@@ -65,7 +65,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `danger` | `danger.fg` |
 | `danger_text` | 深色取 `scale.red[2]`，Dark High Contrast 和 Dark Dimmed 取 `scale.red[1]`；浅色取 `scale.red[7]`；Colorblind 用同索引的橙色阶 |
 
-主题为宿主提供 33 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
+主题为宿主提供 34 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_fill`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
 
 ## 经典主题字段映射
 
@@ -108,7 +108,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 
 `mapping_line` 仅控制未选中的映射连接线，选中线仍使用 `blue`。连接线优先与控件描边同色；普通主题的原描边对背景对比不足，因此改取同主题上游灰阶，不改变控件边框。两套 High Contrast 主题沿用各自的 `control_outline`。调整后的普通主题连接线对 `background` 和 `panel` 的计算对比度均不低于约 2.2:1，用于保持可辨识且弱于选中线的视觉层级，并非文字可访问性标准。
 
-`controller_glow` 和 `controller_inner_glow` 取 `accent_emphasis`，分别控制外发光与内发光；`controller_flow` 取上游函数名紫色：现代浅色 `purple[5]`、深色 `purple[2]`，经典主题使用 `entity` 配色。
+`controller_glow` 和 `controller_inner_glow` 取 `accent_emphasis`，分别控制外发光与内发光。`controller_fill` 沿用该主题的内发光色，以 15% 不透明度填充选区。`controller_flow` 仅用于外圈流光，取上游函数名紫色，现代浅色取 `purple[5]`、深色取 `purple[2]`，经典主题使用 `entity` 配色。
 
 来源与 MIT 许可证原文随插件分发。
 
