@@ -1,6 +1,6 @@
 id: touchpad_acceleration_stick
 guid: 1501234f-cdbf-44b0-9626-218e494d163e
-version: "0.2.0"
+version: "0.3.0"
 author: ICE_crystal
 license: MIT
 default_language: en
