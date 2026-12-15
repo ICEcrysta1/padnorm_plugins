@@ -9,7 +9,7 @@ files:
   - config.yaml
   - LICENSE
 logo: icon.png
-config: config.yaml
+config_file: config.yaml
 default_language: en
 license: MIT
 name:

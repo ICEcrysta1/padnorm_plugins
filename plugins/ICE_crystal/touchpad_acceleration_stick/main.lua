@@ -41,8 +41,8 @@ local plugin = {
     reset = clear_motion,
 
     process = function(input, now_ms)
-        local stick = input.controls.sticks.stick
-        local config = stick and stick.config
+        local binding = input.bindings.stick
+        local config = binding and binding.config
         local index = config and config.touchpad --[[@as integer?]]
         local region = config and config.region --[[@as number?]]
         local pad = index and input.raw.touchpads[index]

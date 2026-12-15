@@ -60,8 +60,9 @@ local plugin = {
             output.sticks[id] = process_stick(state)
         end
         for id, state in pairs(input.controls.triggers) do
-            if state.config then
-                output.triggers[id] = process_trigger(state, state.config.trigger_strength)
+            local binding = input.bindings[id]
+            if binding then
+                output.triggers[id] = process_trigger(state, binding.config.trigger_strength)
             end
         end
         return output

@@ -17,7 +17,7 @@ files:
   - config.yaml
   - README.md
   - LICENSE
-config: config.yaml
+config_file: config.yaml
 sticks:
   - id: stick
     name:

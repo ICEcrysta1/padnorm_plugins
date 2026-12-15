@@ -7,7 +7,7 @@ files:
   - README.md
   - config.yaml
   - LICENSE
-config: config.yaml
+config_file: config.yaml
 default_language: en
 license: GPLv3
 name:

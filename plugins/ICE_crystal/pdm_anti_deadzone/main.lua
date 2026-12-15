@@ -34,8 +34,7 @@ local function inverse(curve, target)
     return high
 end
 
-local function process_stick(state, curve, timer, now_ms)
-    local binding = state.config
+local function process_stick(state, config, curve, timer, now_ms)
     local x, y = state.position[1], state.position[2]
     local length = math.sqrt(x * x + y * y)
 
@@ -46,7 +45,7 @@ local function process_stick(state, curve, timer, now_ms)
     end
 
     -- 游戏死区：脉冲模式下是曲线后的目标幅度，缩放模式下是下游死区
-    local game_deadzone = math.min(math.max((binding.game_deadzone or 0) / 100, 0), 0.99)
+    local game_deadzone = math.min(math.max((config.game_deadzone or 0) / 100, 0), 0.99)
 
     -- 宿主曲线后的输入强度；落在宿主输入死区时为 0，不越权补偿
     local target = math.min(math.max(curve(length), 0), 1)
@@ -56,7 +55,7 @@ local function process_stick(state, curve, timer, now_ms)
     end
 
     -- 缩放型反死区：静态映射，抵消下游对死区以上输入的重新缩放
-    if binding.rescale_model then
+    if config.rescale_model then
         timer.start_ms = nil
         if game_deadzone <= 0 then
             return { position = { 0, 0 } }
@@ -84,7 +83,7 @@ local function process_stick(state, curve, timer, now_ms)
     local pulse_output = math.min(math.max(curve(amplitude), 0), 1)
 
     -- 一帧之内无法再切分；脉宽至少覆盖一帧，否则低强度会被帧量化放大
-    local pulse_ms = math.max(binding.pulse_width_ms, last_dt_ms)
+    local pulse_ms = math.max(config.pulse_width_ms, last_dt_ms)
     -- 占空比按曲线后的强度计算，保证长期平均值等于 target
     local duty = target / pulse_output
     local period_ms = pulse_ms / duty
@@ -134,14 +133,15 @@ local plugin = {
         local output = { buttons = {}, sticks = {}, triggers = {} }
         for id, state in pairs(input.controls.sticks) do
             -- 绑定级配置缺失时不提交输出，由宿主按原值直通
+            local binding = input.bindings[id]
             local curve = stick_curves[id]
-            if state.config and curve then
+            if binding and curve then
                 local timer = stick_timers[id]
                 if timer == nil then
                     timer = {}
                     stick_timers[id] = timer
                 end
-                output.sticks[id] = process_stick(state, curve, timer, now_ms)
+                output.sticks[id] = process_stick(state, binding.config, curve, timer, now_ms)
             end
         end
         return output
