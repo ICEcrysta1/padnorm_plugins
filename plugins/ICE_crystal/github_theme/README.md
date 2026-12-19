@@ -10,7 +10,7 @@
 - GitHub Light（经典）
 - GitHub Dark（经典）
 
-在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.9 需要支持选区填充色 `controller_fill` 的 PadNorm 构建。v0.1.8 需要包含开关滑块配色接口 `active_thumb` 的 PadNorm 构建。v0.1.7 需要包含[主题圆角接口](https://github.com/ICEcrysta1/PadNorm/pull/82)的 PadNorm 构建。v0.1.6 的最低要求是包含[警告与错误文字配色接口](https://github.com/ICEcrysta1/PadNorm/pull/65)的 PadNorm 构建。
+在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.10 需要支持 `radii.control` 和 `radii.segment` 的新版主题接口。v0.1.9 需要支持选区填充色 `controller_fill` 的 PadNorm 构建。v0.1.8 需要包含开关滑块配色接口 `active_thumb` 的 PadNorm 构建。v0.1.7 需要包含[主题圆角接口](https://github.com/ICEcrysta1/PadNorm/pull/82)的 PadNorm 构建。v0.1.6 的最低要求是包含[警告与错误文字配色接口](https://github.com/ICEcrysta1/PadNorm/pull/65)的 PadNorm 构建。
 
 配色来源为 primer/github-vscode-theme 的 `cd78e5e4e7bcf132a6f428ae0f32264bb1b729cf` 提交及其固定依赖 `@primer/primitives` 7.10.0；经典主题使用同提交 `src/classic/colors.json`（基于 `@primer/primitives` 2.0.1）。Default 与 Light Default 同步使用上游 `src/colors.js` 对前景、次要文字和强调色的覆盖，Colorblind 沿用蓝色成功状态和橙色危险状态。
 
@@ -20,15 +20,10 @@
 
 | `radii` 字段 | 圆角 | Primer 对应项 |
 | --- | ---: | --- |
-| `control` | 6 | 按钮、输入框及分段控件外框，`borderRadius.medium` |
-| `card` | 12 | [Card 的默认圆角](https://primer.style/product/components/card/)，`borderRadius.large` |
-| `panel` | 12 | 侧栏和工作区采用大型容器的 `borderRadius.large` |
-| `segment_option` | 4 | [SegmentedControl](https://github.com/primer/react/blob/main/packages/react/src/SegmentedControl/SegmentedControl.module.css) 的内嵌悬停背景，外框圆角 `6` 减去内缩 `4` 的一半 |
-| `select_option` | 6 | [ActionList](https://github.com/primer/react/blob/main/packages/react/src/ActionList/ActionList.module.css) 的菜单项，`borderRadius.medium` |
-| `toggle` | 6 | [ToggleSwitch](https://github.com/primer/react/blob/main/packages/react/src/ToggleSwitch/ToggleSwitch.module.css) 的轨道，`borderRadius.default` |
-| `track` | 3 | 滑条与滚动条滑块参照 [ProgressBar 轨道](https://github.com/primer/react/blob/main/packages/react/src/ProgressBar/ProgressBar.module.css)，`borderRadius.small` |
+| `control` | 6 | [按钮](https://github.com/primer/react/blob/main/packages/react/src/Button/ButtonBase.module.css)和菜单浮层使用 `borderRadius.medium` |
+| `segment` | 6 | [SegmentedControl](https://github.com/primer/react/blob/main/packages/react/src/SegmentedControl/SegmentedControl.module.css) 的选中项使用 `borderRadius.medium` |
 
-PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Primer 的 Overlay 默认是 `12`。分段控件的选中与悬停共用 `4`，Primer 默认分段控件的选中项是 `6`。开关滑块由 PadNorm 从轨道圆角减去 `3` 得到 `3`，Primer 则减去 `2` 得到 `4`。
+PadNorm 的控件和面板外框共用 `control`，所以面板也使用 6 像素。Primer 的 [Card](https://primer.style/product/components/card/) 默认使用 12 像素。PadNorm 的分段控件选中与悬停共用 `segment`，这里采用 Primer 选中态的 6 像素。Primer 的未选中悬停背景为 4 像素。
 
 ## 现代主题字段映射
 
@@ -51,7 +46,6 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `accent_background` | `accent.subtle`，叠加于 `canvas.default` |
 | `accent_emphasis` | `accent.emphasis` |
 | `active_thumb` | [Primer ToggleSwitch](https://primer.style/product/getting-started/react/theme-reference/) 的 `switchKnob.checked.bg`，深色对应 `canvas.default`，浅色为白色 |
-| `navigation_background` | `accent.subtle`，叠加于 `canvas.inset` |
 | `blue` | `accent.fg` |
 | `blue_text` | `scale.blue.2`，浅色取 `scale.blue.7` |
 | `curve` | `scale.blue.3`，浅色取 `scale.blue.6` |
@@ -65,7 +59,7 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `danger` | `danger.fg` |
 | `danger_text` | 深色取 `scale.red[2]`，Dark High Contrast 和 Dark Dimmed 取 `scale.red[1]`；浅色取 `scale.red[7]`；Colorblind 用同索引的橙色阶 |
 
-主题为宿主提供 34 个 RGB 字段。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_fill`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
+主题为宿主提供 33 个 RGB 字段。宿主使用 `control_hover` 绘制选中导航项。透明背景合成后四舍五入到 8 位通道。浅色主题的灰、蓝、绿色阶使用反向索引，取值均来自对应的上游调色板。需要宿主支持 `success_foreground`、`mapping_icon_foreground`、`controller_foreground`、`controller_glow`、`controller_inner_glow`、`controller_fill`、`controller_flow` 和 `mapping_line` 字段；深色 High Contrast 的成功按钮使用原版深色文字。警告与错误文字分别用 `warning_text`、`danger_text`，原 `warning`、`danger` 继续用于图标和描边。
 
 ## 经典主题字段映射
 
@@ -88,7 +82,6 @@ PadNorm 的下拉和三点菜单外框跟随触发控件，通常为 `6`，Prime
 | `accent_background` | `list.hoverBackground` |
 | `accent_emphasis` | `activityBarBadge.background` |
 | `active_thumb` | 原始调色板的 `white`，经典深色取接近编辑器底色的原始 `black`（`#1b1f23`） |
-| `navigation_background` | `list.activeSelectionBackground` |
 | `blue` | `textLink.foreground` |
 | `blue_text` | `terminal.ansiBrightBlue` |
 | `curve` | `editorGutter.modifiedBackground` |
