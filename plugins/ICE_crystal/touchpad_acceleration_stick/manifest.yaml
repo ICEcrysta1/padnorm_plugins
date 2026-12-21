@@ -2,6 +2,10 @@ id: touchpad_acceleration_stick
 guid: 1501234f-cdbf-44b0-9626-218e494d163e
 version: "0.3.0"
 author: ICE_crystal
+readme:
+  en: README_en.md
+  zh-hans: README_zh-hans.md
+  zh-hant: README_zh-hant.md
 license: MIT
 default_language: en
 name:
@@ -15,7 +19,9 @@ description:
 files:
   - main.lua
   - config.yaml
-  - README.md
+  - README_en.md
+  - README_zh-hans.md
+  - README_zh-hant.md
   - LICENSE
 config_file: config.yaml
 sticks:
