@@ -10,7 +10,7 @@
 - GitHub Light（经典）
 - GitHub Dark（经典）
 
-在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。v0.1.11 需要支持 `secondary` 的 PadNorm 构建。v0.1.10 需要支持 `radii.control` 和 `radii.segment` 的新版主题接口。v0.1.9 需要支持选区填充色 `controller_fill` 的 PadNorm 构建。v0.1.8 需要包含开关滑块配色接口 `active_thumb` 的 PadNorm 构建。v0.1.7 需要包含[主题圆角接口](https://github.com/ICEcrysta1/PadNorm/pull/82)的 PadNorm 构建。v0.1.6 的最低要求是包含[警告与错误文字配色接口](https://github.com/ICEcrysta1/PadNorm/pull/65)的 PadNorm 构建。
+在 PadNorm 中从文件安装本目录的 `manifest.yaml`，然后在设置页“其他”的主题配色中选择并保存。本版需要支持 `outline_secondary`、`foreground` 和 `active_thumb` 等 27 个颜色字段的 PadNorm 构建。
 
 配色取自 [GitHub Theme 6.7.0](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/package.json) 和该版本锁定的 [@primer/primitives 11.10.1](https://www.npmjs.com/package/@primer/primitives/v/11.10.1)。七套现代主题参考上游的 [UI 配色](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/src/theme-ui.js)、[色阶](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/src/colors.js) 和 [语法高亮](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/src/theme-syntax.js)。两套经典主题使用上游的 [Dark](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/themes/dark.json) 和 [Light](https://github.com/primer/github-vscode-theme/blob/62134a7423a0931648708f7062412128fd9fc097/themes/light.json)，补充色取自[原始经典色表](https://github.com/primer/github-vscode-theme/blob/cd78e5e4e7bcf132a6f428ae0f32264bb1b729cf/src/classic/colors.json)（基于 `@primer/primitives` 2.0.1）。
 
@@ -27,40 +27,38 @@ PadNorm 的控件和面板外框共用 `control`，所以面板也使用 6 像�
 
 ## 颜色映射
 
-PadNorm 只接受 RGB。侧栏描边取 `sideBar.border`，按其透明度叠加在 `sideBar.background` 上，逐通道四舍五入。宿主将面板外框和悬停描边合用 `outline`，普通按钮、输入框和下拉框合用 `control_outline`。GitHub Theme 未单独指定 `button.secondaryBorder`，这里使用九套主题中均与 `dropdown.border` 相同的 `input.border`。
+九套主题各返回 27 个 RGB 字段。PadNorm 只接受不透明的 RGB，因此 `outline` 按 `sideBar.border` 的透明度叠加在 `sideBar.background` 上，逐通道四舍五入。面板外框、聚焦描边、分栏拖动线和滚动条滑块共用该值。控件常态描边使用 `outline_secondary`。
 
-每套配色返回 31 个 RGB 字段。下表中并列的深浅色阶按深色、浅色的顺序列出。经典色阶直接按原始数组索引取值。现代 Colorblind 主题按上游规则用蓝色替代绿色、橙色替代红色。
+正文和可用的成功按钮文字共用 `foreground`。开关打开且可操作时，滑块使用独立的 `active_thumb`。关闭或禁用时使用 `foreground_secondary`。开关轨道、滑条填充、响应曲线和选中映射线共用 `accent`。经典主题未提供禁用主按钮的专用背景，`success_inactive` 采用同一主题的次要按钮背景。
+
+下表中的色阶按深色、浅色的顺序列出。经典色阶使用原始数组索引。Colorblind 主题按上游规则用蓝色替代绿色、橙色替代红色。
 
 | 宿主字段 | 现代主题 | 经典主题 |
 | --- | --- | --- |
-| `background` | `bgColor-default` | `editor.background` |
+| `background` | `editor.background` | `editor.background` |
 | `panel` | `sideBar.background` | `sideBar.background` |
 | `outline` | `sideBar.border` | `sideBar.border` |
+| `outline_secondary` | `input.border` | `input.border` |
+| `foreground`、`mapping_icon_foreground` | `editor.foreground` | `editor.foreground` |
+| `foreground_secondary` | `descriptionForeground` | `descriptionForeground` |
 | `control` | `button.secondaryBackground` | `button.secondaryBackground` |
-| `control_outline` | `input.border` | `input.border` |
-| `drag_handle` | `modernSash.gripForeground`（`fgColor-muted`） | `sideBar.border` |
-| `secondary` | `descriptionForeground` | `descriptionForeground` |
-| `text_primary`、`mapping_icon_foreground` | `fgColor-default` | `editor.foreground` |
-| `text_bright`、`controller_foreground` | `fgColor-onEmphasis` / `fgColor-default` | `gray[0]` / `black` |
-| `mapping_line` | `borderColor-emphasis` | `gray[6]` / `gray[4]` |
-| `controller_flow` | `prettylights-syntax-entity` | `entity` |
-| `accent_background` | `bgColor-accent-muted` 叠加在窗口底色上，逐通道四舍五入 | `list.hoverBackground` |
-| `accent_emphasis` | `bgColor-accent-emphasis` | `activityBarBadge.background` |
+| `control_hover` | `button.secondaryHoverBackground` | `button.secondaryHoverBackground` |
+| `accent` | `control-checked-bgColor-rest` | `activityBarBadge.background` |
 | `active_thumb` | `controlKnob-bgColor-checked` | `black` / `white` |
-| `blue` | `textLink.foreground`（`fgColor-accent`，Dark Dimmed 取 `blue[3]`） | `textLink.foreground` |
-| `blue_text` | `blue[2]` / `blue[7]` | `terminal.ansiBrightBlue` |
-| `curve` | `blue[3]` / `blue[6]` | `editorGutter.modifiedBackground` |
-| `axis` | `fgColor-disabled` | `activityBar.inactiveForeground` |
-| `success` | `button-primary-bgColor-rest` | `button.background` |
-| `success_outline` | `button-primary-bgColor-hover` | `button.hoverBackground` |
-| `success_foreground` | `button-primary-fgColor-rest` | `button.foreground` |
+| `axis_inactive` | `fgColor-disabled` | `activityBar.inactiveForeground` |
+| `success` | `button.background` | `button.background` |
+| `success_inactive` | `button-primary-bgColor-disabled` | `button.secondaryBackground` |
+| `success_icon` | `gitDecoration.addedResourceForeground` | `gitDecoration.addedResourceForeground` |
 | `success_text` | `green[1]` / `green[8]` | `green[5]` / `green[6]` |
-| `warning` | `fgColor-attention` | `notificationsWarningIcon.foreground` |
-| `warning_text` | `yellow[1]` / `yellow[7]` | `orange[1]` / `orange[9]` |
-| `danger` | `fgColor-danger` | `errorForeground` |
+| `danger` | `errorForeground` | `errorForeground` |
+| `danger_inactive` | `button-danger-borderColor-rest`，与 `input.border` 同色 | `input.border` |
+| `danger_icon` | `notificationsErrorIcon.foreground` | `notificationsErrorIcon.foreground` |
 | `danger_text` | `red[2]` / `red[7]`，Dark High Contrast 和 Dark Dimmed 取 `red[1]` | `red[1]` / `red[8]` |
-
-`controller_glow`、`controller_inner_glow` 和 `controller_fill` 均取 `accent_emphasis`，选区填充透明度由宿主控制。未选中的映射线用 `mapping_line`，选中后用 `blue`。`success_outline` 同时用于成功按钮的悬停背景和成功状态图标。
+| `warning` | `notificationsWarningIcon.foreground` | `notificationsWarningIcon.foreground` |
+| `mapping_line` | `borderColor-emphasis` | `gray[6]` / `gray[4]` |
+| `controller_foreground` | `fgColor-onEmphasis` / `fgColor-default` | `gray[0]` / `black` |
+| `controller_glow`、`controller_inner_glow`、`controller_fill` | `accent` | `accent` |
+| `controller_flow` | `prettylights-syntax-entity` | `entity` |
 
 上游 MIT 许可证原文见 [LICENSES.txt](./LICENSES.txt)。
 
