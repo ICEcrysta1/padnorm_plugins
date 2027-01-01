@@ -15,7 +15,7 @@
   download_url: https://raw.githubusercontent.com/ICEcrysta1/padnorm_plugins/refs/heads/main/plugins/ICE_crystal/github_theme/manifest.yaml
 - id: pdm_anti_deadzone
   guid: ecabea6e-4e13-4dd2-bc0d-9a5afc2ced14
-  version: 0.6.0
+  version: 0.7.0
   author: ICE_crystal
   default_language: en
   license: GPLv3
@@ -24,9 +24,9 @@
     zh-hans: PDM反死区
     zh-hant: PDM反死區
   description:
-    en: Pulses input below the game deadzone according to the host response curve; can switch to static anti-deadzone mapping.
-    zh-hans: 按宿主映射曲线求值，低于游戏死区时脉冲输出；也可改用静态反死区映射。
-    zh-hant: 依宿主對應曲線求值，低於遊戲死區時脈衝輸出；也可改用靜態反死區對應。
+    en: Make small stick movements register with rescaling, radial PDM, or separate X and Y pulses.
+    zh-hans: 用缩放、径向 PDM 或独立的 X、Y 轴脉冲，让游戏响应轻推摇杆。
+    zh-hant: 用縮放、徑向 PDM 或獨立的 X、Y 軸脈衝，讓遊戲回應輕推搖桿。
   readme:
     en: README_en.md
     zh-hans: README_zh-hans.md
